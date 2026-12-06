@@ -16,8 +16,17 @@
 # Teste de Busca no Mercado Livre (Cypress)
 - Executa uma busca por "notebook" no site do Mercado Livre.
 - Valida se há resultados visíveis.
-## Rodar o teste:
+## Como executar
+
+Com Node.js e npm instalados, rode na raiz do repositório:
+
+```bash
+cd qa-portfolio-aline/automocao
+npm ci
 npx cypress open
+```
+
+O `npm ci` instala as dependências com base no `package-lock.json`. O cenário depende de um site externo, então mudanças no site podem afetar o resultado.
 
 
 ## 📜 Código utilizado
