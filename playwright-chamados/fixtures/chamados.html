@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Painel de chamados | Demo</title>
+<main>
+  <h1>Painel de chamados</h1>
+  <label for="busca">Buscar chamado</label>
+  <input id="busca" type="search" autocomplete="off">
+  <label for="filtro">Status</label>
+  <select id="filtro">
+    <option value="">Todos</option>
+    <option>Aberto</option>
+    <option>Resolvido</option>
+  </select>
+  <button type="button" id="limpar">Limpar filtros</button>
+  <p role="status" id="resultado"></p>
+  <ul id="chamados" aria-label="Chamados"></ul>
+</main>
+<script>
+  const dados = [
+    { titulo: 'Erro ao salvar endereço', status: 'Aberto' },
+    { titulo: 'Pedido não apareceu no painel', status: 'Aberto' },
+    { titulo: 'E-mail de confirmação reenviado', status: 'Resolvido' },
+    { titulo: 'Pedido atualizado', status: 'Resolvido' }
+  ];
+  const busca = document.querySelector('#busca');
+  const filtro = document.querySelector('#filtro');
+  const lista = document.querySelector('#chamados');
+  const resultado = document.querySelector('#resultado');
+
+  function renderizar() {
+    const termo = busca.value.trim().toLocaleLowerCase('pt-BR');
+    const visiveis = dados.filter(({ titulo, status }) =>
+      titulo.toLocaleLowerCase('pt-BR').includes(termo) &&
+      (!filtro.value || status === filtro.value)
+    );
+    lista.replaceChildren(...visiveis.map(({ titulo, status }) => {
+      const item = document.createElement('li');
+      item.textContent = titulo + ' (' + status + ')';
+      return item;
+    }));
+    resultado.textContent = !visiveis.length ? 'Nenhum chamado encontrado.' :
+      visiveis.length === 1 ? '1 chamado encontrado.' :
+      visiveis.length + ' chamados encontrados.';
+  }
+
+  busca.addEventListener('input', renderizar);
+  filtro.addEventListener('change', renderizar);
+  document.querySelector('#limpar').addEventListener('click', () => {
+    busca.value = '';
+    filtro.value = '';
+    renderizar();
+    busca.focus();
+  });
+  renderizar();
+</script>
